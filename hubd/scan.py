@@ -107,6 +107,29 @@ def _projection_line(marker: str, doc: str, row: dict[str, str]) -> str:
     return "  ".join(parts)
 
 
+
+def has_status_transition(before: dict[str, dict], after: dict[str, dict]) -> bool:
+    """True, если у существующей записи сменился статус или она исчезла.
+
+    Появление новых записей — это поток публикаций, а не судьба технологии: за сутки
+    IANA и RFC-editor добавляют десятки строк. Музею нужен момент, когда живое
+    становится мёртвым (Historic/Obsoleted/Deprecated) — иначе очередь тонет в
+    «новая запись», а триаж жжёт прогоны впустую.
+    """
+    for doc, row in after.items():
+        old = before.get(doc)
+        if old is None:
+            continue
+        if old.get("current-status") != row.get("current-status"):
+            return True
+        if old.get("publication-status") != row.get("publication-status"):
+            return True
+    for doc in before:
+        if doc not in after:                     # запись исчезла из реестра
+            return True
+    return False
+
+
 def project_from_tables(before: dict[str, dict], after: dict[str, dict],
                         limit_lines: int = 80, limit_chars: int = 6000) -> str:
     """Дифф двух проекций `doc-id -> поля`.
@@ -310,7 +333,8 @@ class Watcher:
         self._last_host_hit[host] = self.clock()
         return waited
 
-    def check(self, url: str, store_body: bool = False, projection: str = "") -> dict:
+    def check(self, url: str, store_body: bool = False, projection: str = "",
+              only_transitions: bool = False) -> dict:
         """Один источник: условный GET, сверка с отпечатком содержимого.
 
         Сбой источника (сеть, 5xx, 404) — это результат обхода, а не повод уронить весь скан:
@@ -410,6 +434,17 @@ class Watcher:
             # стоил бы лишнего разбора прошлого тела (не ошибка, но вдвое дороже).
             before = self.read_projection(url)
             after = parse_rfc_index(body) if projection == "rfc-index-status" else {}
+            if (only_transitions and before and after
+                    and not has_status_transition(before, after)):
+                # Реестр вырос, но ни одна существующая запись не сменила судьбу:
+                # это публикация, а не забвение. Событие не издаём, состояние
+                # обновляем — иначе очередь кандидатов превратится в ленту новинок.
+                self.write_projection(url, after)
+                if store_body:
+                    self.write_body(url, body)
+                self.save()
+                return {"url": url, "changed": False, "status": 200, "suppressed":
+                        "рост реестра без смены статуса (only_status_changes)"}
             diff_text = project_from_tables(before, after, self.DIFF_LINES, self.DIFF_CHARS)
             if not diff_text and previous is not None:
                 diff_text = project_rfc_index_status(previous, body,
@@ -458,7 +493,12 @@ class Watcher:
         for item in watchlist:
             url = item["url"]
             result = self.check(url, store_body=bool(item.get("store_body")),
-                                projection=item.get("projection", ""))
+                                projection=item.get("projection", ""),
+                                only_transitions=bool(item.get("only_status_changes")))
+            if result.get("suppressed"):
+                self.last_suppressed.append({"url": url, "topic": item.get("topic", url),
+                                             "reason": result["suppressed"]})
+                continue
             if result.get("skipped"):
                 self.last_skipped.append({"url": url, "topic": item.get("topic", url),
                                           "reason": result.get("reason", "")})

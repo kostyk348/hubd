@@ -6,6 +6,7 @@
    "topic": "iana/dns-parameters",
    "note": "реестр DNS-параметров (XML, 95 КБ): Reserved/Unassigned, метки только на изменение реестра",
    "store_body": true,
+   "only_status_changes": true,
    "museum": []
   },
   {
@@ -13,6 +14,7 @@
    "topic": "iana/media-types",
    "note": "реестр типов медиа (XML): obsolescent-типы, устаревшие application/* и их предки",
    "store_body": true,
+   "only_status_changes": true,
    "museum": []
   },
   {
@@ -20,6 +22,7 @@
    "topic": "iana/protocol-numbers",
    "note": "реестр номеров IP-протоколов (XML, 43 КБ, last-modified): назначение и освобождение номера — статусный факт",
    "store_body": true,
+   "only_status_changes": true,
    "museum": []
   },
   {
@@ -27,6 +30,7 @@
    "topic": "iana/tls-parameters",
    "note": "реестр TLS-параметров (XML, 313 КБ): у значений стоит машинная пометка «Obsoleted by rfcNNNN» — заброшенное размечено в самом теле",
    "store_body": true,
+   "only_status_changes": true,
    "museum": []
   },
   {
@@ -34,6 +38,7 @@
    "topic": "iana/uri-schemes",
    "note": "реестр схем URI (CSV, 35 КБ): permanent/provisional/historical, в т.ч. отозванные схемы",
    "store_body": true,
+   "only_status_changes": true,
    "museum": []
   },
   {
@@ -60,6 +65,7 @@
    "note": "индекс RFC (13,76 МБ, ETag): единственное машинное место со статусом каждого RFC — Historic/Obsoleted/Standard; тяжёлый, поэтому только условный GET",
    "store_body": true,
    "projection": "rfc-index-status",
+   "only_status_changes": true,
    "museum": []
   },
   {

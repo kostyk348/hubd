@@ -65,36 +65,42 @@ SITE_SOURCES = (
     {
         "url": "https://www.iana.org/assignments/uri-schemes/uri-schemes-1.csv",
         "topic": "iana/uri-schemes",
+        "only_status_changes": True,
         "store_body": True,
         "note": "реестр схем URI (CSV, 35 КБ): permanent/provisional/historical, в т.ч. отозванные схемы",
     },
     {
         "url": "https://www.iana.org/assignments/media-types/media-types.xml",
         "topic": "iana/media-types",
+        "only_status_changes": True,
         "store_body": True,
         "note": "реестр типов медиа (XML): obsolescent-типы, устаревшие application/* и их предки",
     },
     {
         "url": "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xml",
         "topic": "iana/protocol-numbers",
+        "only_status_changes": True,
         "store_body": True,
         "note": "реестр номеров IP-протоколов (XML, 43 КБ, last-modified): назначение и освобождение номера — статусный факт",
     },
     {
         "url": "https://www.iana.org/assignments/tls-parameters/tls-parameters.xml",
         "topic": "iana/tls-parameters",
+        "only_status_changes": True,
         "store_body": True,
         "note": "реестр TLS-параметров (XML, 313 КБ): у значений стоит машинная пометка «Obsoleted by rfcNNNN» — заброшенное размечено в самом теле",
     },
     {
         "url": "https://www.iana.org/assignments/dns-parameters/dns-parameters.xml",
         "topic": "iana/dns-parameters",
+        "only_status_changes": True,
         "store_body": True,
         "note": "реестр DNS-параметров (XML, 95 КБ): Reserved/Unassigned, метки только на изменение реестра",
     },
     {
         "url": "https://www.rfc-editor.org/rfc-index.xml",
         "topic": "rfc-editor/rfc-index",
+        "only_status_changes": True,
         "projection": "rfc-index-status",
         "store_body": True,
         "note": "индекс RFC (13,76 МБ, ETag): единственное машинное место со статусом каждого RFC — Historic/Obsoleted/Standard; тяжёлый, поэтому только условный GET",
@@ -111,7 +117,7 @@ def _host_allowed(host: str, include_all: bool) -> bool:
 
 def _add(sources: dict, url: str, topic: str, note: str, museum_id: str,
          allow_volatile: bool = False, store_body: bool = False,
-         projection: str = "") -> None:
+         projection: str = "", only_status_changes: bool = False) -> None:
     """Один адрес — один источник: разные записи архива просто добавляют себе в провенанс."""
     source = sources.get(url)
     if source is None:
@@ -124,6 +130,9 @@ def _add(sources: dict, url: str, topic: str, note: str, museum_id: str,
         if projection:
             # проекция вместо сырого диффа: одна смена статуса — одна строка
             fresh["projection"] = projection
+        if only_status_changes:
+            # рост реестра — публикация, а не забвение: событие только на смену судьбы
+            fresh["only_status_changes"] = True
         fresh["museum"] = []
         sources[url] = fresh
         source = fresh
@@ -176,7 +185,8 @@ def from_museum(museum_dir: str, slugs: list[str] | None = None,
         _add(sources, item["url"], item["topic"], item["note"], "",
              allow_volatile=bool(item.get("allow_volatile")),
              store_body=bool(item.get("store_body")),
-             projection=item.get("projection", ""))
+             projection=item.get("projection", ""),
+             only_status_changes=bool(item.get("only_status_changes")))
     return sorted(sources.values(), key=lambda s: (s["topic"], s["url"])), skipped
 
 
