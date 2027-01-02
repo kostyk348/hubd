@@ -1,19 +1,10 @@
-<div align="center">
+<!-- rig:header -->
+<p align="center"><img src="docs/banner.svg" alt="hubd — hubd — pub/sub hub + source watcher + WebSub client in pure Python stdlib" width="100%"></p>
 
-<img src="docs/banner.svg" alt="hubd banner" width="1000">
+<p align="center"><img src="docs/badge-lang.svg" alt="Language: Python"> <img src="docs/badge-license.svg" alt="License: Apache 2.0"></p>
+<!-- /rig:header -->
 
 # hubd
-
-[![tests](https://github.com/kostyk348/hubd/actions/workflows/tests.yml/badge.svg)](https://github.com/kostyk348/hubd/actions/workflows/tests.yml)
-[![Release](https://img.shields.io/github/v/release/kostyk348/hubd?sort=semver&color=blue)](https://github.com/kostyk348/hubd/releases)
-[![License](https://img.shields.io/badge/license-Apache--2.0-green)](https://github.com/kostyk348/hubd/blob/master/LICENSE)
-
-![Python](https://img.shields.io/badge/python-3.11%2B-informational)
-
-</div>
-
----
-
 
 ### Stop polling. Subscribe once.
 
@@ -23,10 +14,10 @@ unconfirmed delivery is a state — retried with backoff or honestly refused, ne
 
 [**English**](README.md) · [Русский](README.ru.md)
 
+<p><a href="#s01">01 / What is hubd?</a> · <a href="#s02">02 / Where it comes from</a> · <a href="#s03">03 / Quick start</a> · <a href="#s04">04 / Screenshots (real output, loopback)</a> · <a href="#s05">05 / The HTTP API of the hub</a> · <a href="#s06">06 / The delivery contract: "unconfirmed" is a state, not silence</a> · <a href="#s07">07 / The watcher and adapters</a> · <a href="#s08">08 / Plugins</a> · <a href="#s09">09 / The client side (WebSub)</a> · <a href="#s10">10 / Security</a> · <a href="#s11">11 / What is verified by running</a> · <a href="#s12">12 / Limitations (honest ones)</a> · <a href="#s13">13 / Provenance and neighbours</a> · <a href="#s14">14 / Contributing</a> · <a href="#s15">15 / License</a></p>
 
----
-
-## What is hubd?
+<a name="s01"></a>
+![01 / HUBD — What is hubd?](docs/sec-01.svg)
 
 One Python package (3.11+, **standard library only** — `pip install` is not needed and not
 welcome) that covers both sides of the change-detection story — for scripts, bots, agents,
@@ -52,7 +43,8 @@ homelab cron jobs, anything that needs to react to changes:
 * 🧪 **Proven, not promised** — 153 tests, an 11-check live demo on loopback, honest exit
   codes for cron
 
-## Where it comes from
+<a name="s02"></a>
+![02 / HUBD — Where it comes from](docs/sec-02.svg)
 
 hubd grew out of the [RFC-graveyard digest](https://kostyk348.github.io/lost-tech-museum/digests/rfc-graveyard/)
 of the Museum of Lost Ideas — not "inspired by", but record by record:
@@ -69,7 +61,8 @@ challenge, 404 as a subscriber's refusal, `hub.mode=denied` as a message **from 
 `X-Hub-Signature: sha256=…` per subscription secret. The museum remains one example watchlist
 (`python -m hubd watchlist --museum …`) — not a requirement.
 
-## Quick start
+<a name="s03"></a>
+![03 / HUBD — Quick start](docs/sec-03.svg)
 
 ```
 # 1. tests — zero dependencies, stdlib only
@@ -98,13 +91,15 @@ A watchlist is just JSON — any list of sources with topics:
 ]}
 ```
 
-## Screenshots (real output, loopback)
+<a name="s04"></a>
+![04 / HUBD — Screenshots (real output, loopback)](docs/sec-04.svg)
 
 | The 11-check demo | Tokens, policy, subscriber |
 | --- | --- |
 | ![hubd demo](assets/promo/demo_hub.png) | ![hubd universal](assets/promo/demo_universal.png) |
 
-## The HTTP API of the hub
+<a name="s05"></a>
+![05 / HUBD — The HTTP API of the hub](docs/sec-05.svg)
 
 | method | path | what it does |
 | --- | --- | --- |
@@ -125,7 +120,8 @@ Publishing answers honestly, not "success in general":
 | `502` | could not deliver and cannot retry (body larger than the queue) |
 | `503` | every subscriber broke the delivery contract: `refused` with reasons |
 
-## The delivery contract: "unconfirmed" is a state, not silence
+<a name="s06"></a>
+![06 / HUBD — The delivery contract: "unconfirmed" is a state, not silence](docs/sec-06.svg)
 
 * an unconfirmed delivery enters the queue with a **5 s** delay, doubling up to 1 hour
   (`backoff_seconds`);
@@ -138,7 +134,8 @@ Publishing answers honestly, not "success in general":
 * how many deliveries the hub has taken on and not yet confirmed is visible in `/healthz`,
   `/subscriptions`, `hubd subs` and the `hubd retry` report.
 
-## The watcher and adapters
+<a name="s07"></a>
+![07 / HUBD — The watcher and adapters](docs/sec-07.svg)
 
 The watcher answers "did the URL change?" (conditional GET, sha256 dedup, politeness, honest
 error lines for cron with `check --fail-on-error`). The adapter answers "what does it mean":
@@ -153,7 +150,8 @@ The first pass of any adapter is an introduction, not news. A source without `ET
 `Last-Modified` is considered noisy: events are suppressed until the watchlist says
 `"allow_volatile": true` — a visible decision, not a silent loss.
 
-## Plugins
+<a name="s08"></a>
+![08 / HUBD — Plugins](docs/sec-08.svg)
 
 ```
 # plugins/drop_bots.py
@@ -169,7 +167,8 @@ python3 -m hubd scan --watchlist watchlist.json --plugins plugins --once
 `transform(event, item)` rewrites or drops events after any adapter. A crashing plugin is a
 visible line, not a broken scan. Plugins are trusted code: they run with hubd's rights.
 
-## The client side (WebSub)
+<a name="s09"></a>
+![09 / HUBD — The client side (WebSub)](docs/sec-09.svg)
 
 ```
 python3 -m hubd listen --port 9001 --secret "rfc/*=s3cret"      # callback server, JSONL inbox
@@ -183,7 +182,8 @@ python3 -m hubd token                                           # publisher toke
 delivery in a JSONL journal — an invalid signature is saved with `signature_valid: false`,
 because a journal line is more honest than silence.
 
-## Security
+<a name="s10"></a>
+![10 / HUBD — Security](docs/sec-10.svg)
 
 * **publisher tokens** — `serve --publish-tokens tokens.json`: the file holds sha256 hashes
   only (a plaintext token in the config is a read error), tokens can be scoped with fnmatch
@@ -193,7 +193,8 @@ because a journal line is more honest than silence.
 * **TLS** — `serve --tls-cert cert.pem --tls-key key.pem`: same protocol, https on the wire;
 * by default the hub is open — that is the documented local-routine mode, not a hidden one.
 
-## What is verified by running
+<a name="s11"></a>
+![11 / HUBD — What is verified by running](docs/sec-11.svg)
 
 | check | output |
 | --- | --- |
@@ -203,13 +204,15 @@ because a journal line is more honest than silence.
 | token test | `401` without a token, scoped `401` on a foreign topic, `200` with the right one |
 | adapter tests | feeds emit only new entries; a value-stable noisy API emits nothing |
 
-## Limitations (honest ones)
+<a name="s12"></a>
+![12 / HUBD — Limitations (honest ones)](docs/sec-12.svg)
 
 See [LIMITATIONS.md](LIMITATIONS.md). Notably: in-process delivery without publisher
 authentication by default, a single-file JSON store, plugins are trusted code, discovery is
 regex-based for HTML pages, and the hub is one process on one store.
 
-## Provenance and neighbours
+<a name="s13"></a>
+![13 / HUBD — Provenance and neighbours](docs/sec-13.svg)
 
 * museum (read-only): [lost-tech-museum](https://github.com/kostyk348/lost-tech-museum),
   the [rfc-graveyard digest](https://kostyk348.github.io/lost-tech-museum/digests/rfc-graveyard/);
@@ -218,13 +221,19 @@ regex-based for HTML pages, and the hub is one process on one store.
   delivers are containers mime-os can store; and with
   [EAFAR](https://github.com/kostyk348/eafar) when a sparse world needs to hear about changes.
 
-## Contributing
+<a name="s14"></a>
+![14 / HUBD — Contributing](docs/sec-14.svg)
 
 PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Changes are tracked in
 [CHANGELOG.md](CHANGELOG.md).
 
-## License
+<a name="s15"></a>
+![15 / HUBD — License](docs/sec-15.svg)
 
 Apache-2.0 — see [LICENSE](LICENSE).
 
 **hubd** — publish to a topic, not to a list.
+
+<!-- rig:footer -->
+<p align="center"><img src="docs/footer.svg" alt="hubd — RIG-LINK" width="100%"></p>
+<!-- /rig:footer -->

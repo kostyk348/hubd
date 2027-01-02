@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="1200" height="150" role="img" aria-label="hubd">
+<title>hubd</title>
+<defs>
+<linearGradient id="edbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2128"/><stop offset="0.55" stop-color="#10151a"/><stop offset="1" stop-color="#080b0f"/></linearGradient>
+<pattern id="edscan" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="#ffffff" opacity="0.03"/></pattern>
+<pattern id="edgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="#243342" stroke-width="1" opacity="0.4"/></pattern>
+<pattern id="haz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#0a0d11"/><rect width="6" height="12" fill="#5fd7ff"/></pattern>
+<radialGradient id="edglow" cx="0.8" cy="1.0" r="0.62"><stop offset="0" stop-color="#5fd7ff" stop-opacity="0.18"/><stop offset="1" stop-color="#5fd7ff" stop-opacity="0"/></radialGradient>
+<clipPath id="edclip"><rect width="1200" height="150" rx="6"/></clipPath>
+</defs>
+<g clip-path="url(#edclip)">
+<rect width="1200" height="150" fill="url(#edbg)"/>
+<rect width="1200" height="150" fill="url(#edscan)"/>
+<rect width="1200" height="150" fill="url(#edglow)"/>
+<rect x="0" y="0" width="6" height="150" fill="#5fd7ff"/>
+<rect x="0" y="132" width="1200" height="18" fill="url(#haz)" opacity="0.95"/>
+<text x="64" y="64" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="30" letter-spacing="1" font-weight="700" fill="#e2ddd2">hubd</text>
+<text x="64" y="94" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" letter-spacing="1" fill="#8b98a6">hubd — pub/sub hub + source watcher + WebSub client in pure Python stdlib</text>
+<text x="1136" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" letter-spacing="3" font-weight="700" text-anchor="end" fill="#5fd7ff">THE TREE IS THE SOURCE OF TRUTH</text>
+<text x="1136" y="80" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="2" text-anchor="end" fill="#8b98a6">RIG-LINK // HUBD // MASTER</text>
+<g fill="#5fd7ff"><rect x="856" y="94" width="4" height="20"/><rect x="863" y="94" width="3" height="20"/><rect x="868" y="94" width="2" height="20"/><rect x="874" y="94" width="1" height="20"/><rect x="878" y="94" width="4" height="20"/><rect x="884" y="94" width="3" height="20"/><rect x="891" y="94" width="2" height="20"/><rect x="896" y="94" width="1" height="20"/><rect x="899" y="94" width="4" height="20"/><rect x="907" y="94" width="3" height="20"/><rect x="913" y="94" width="2" height="20"/><rect x="917" y="94" width="1" height="20"/><rect x="922" y="94" width="4" height="20"/><rect x="929" y="94" width="3" height="20"/><rect x="934" y="94" width="2" height="20"/><rect x="940" y="94" width="1" height="20"/><rect x="944" y="94" width="4" height="20"/><rect x="950" y="94" width="3" height="20"/><rect x="957" y="94" width="2" height="20"/><rect x="962" y="94" width="1" height="20"/><rect x="965" y="94" width="4" height="20"/><rect x="973" y="94" width="3" height="20"/><rect x="979" y="94" width="2" height="20"/><rect x="983" y="94" width="1" height="20"/><rect x="988" y="94" width="4" height="20"/><rect x="995" y="94" width="3" height="20"/><rect x="1000" y="94" width="2" height="20"/><rect x="1006" y="94" width="1" height="20"/><rect x="1010" y="94" width="4" height="20"/><rect x="1016" y="94" width="3" height="20"/><rect x="1023" y="94" width="2" height="20"/><rect x="1028" y="94" width="1" height="20"/><rect x="1031" y="94" width="4" height="20"/><rect x="1039" y="94" width="3" height="20"/><rect x="1045" y="94" width="2" height="20"/><rect x="1049" y="94" width="1" height="20"/><rect x="1054" y="94" width="4" height="20"/><rect x="1061" y="94" width="3" height="20"/><rect x="1066" y="94" width="2" height="20"/><rect x="1072" y="94" width="1" height="20"/><rect x="1076" y="94" width="4" height="20"/><rect x="1082" y="94" width="3" height="20"/><rect x="1089" y="94" width="2" height="20"/><rect x="1094" y="94" width="1" height="20"/><rect x="1097" y="94" width="4" height="20"/><rect x="1105" y="94" width="3" height="20"/><rect x="1111" y="94" width="2" height="20"/><rect x="1115" y="94" width="1" height="20"/><rect x="1120" y="94" width="4" height="20"/><rect x="1127" y="94" width="3" height="20"/></g>
+<path d="M12 26 V12 H26 M1174 12 H1188 V26 M1188 124 V138 H1174 M26 138 H12 V124" fill="none" stroke="#5fd7ff" stroke-width="1.4" opacity="0.75"/>
+</g>
+<rect x="0.5" y="0.5" width="1199" height="149" rx="6" fill="none" stroke="#38434f" stroke-width="1"/>
+</svg>

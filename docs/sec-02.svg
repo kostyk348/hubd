@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 148" width="1200" height="148" role="img" aria-label="02 · Where it comes from">
+<title>02 · Where it comes from</title>
+<defs>
+<linearGradient id="edbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2128"/><stop offset="0.55" stop-color="#10151a"/><stop offset="1" stop-color="#080b0f"/></linearGradient>
+<pattern id="edscan" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="#ffffff" opacity="0.03"/></pattern>
+<pattern id="edgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="#243342" stroke-width="1" opacity="0.4"/></pattern>
+<pattern id="haz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#0a0d11"/><rect width="6" height="12" fill="#5fd7ff"/></pattern>
+<radialGradient id="edglow" cx="0.94" cy="0.35" r="0.62"><stop offset="0" stop-color="#5fd7ff" stop-opacity="0.18"/><stop offset="1" stop-color="#5fd7ff" stop-opacity="0"/></radialGradient>
+<clipPath id="edclip"><rect width="1200" height="148" rx="6"/></clipPath>
+</defs>
+<g clip-path="url(#edclip)">
+<rect width="1200" height="148" fill="url(#edbg)"/>
+<rect width="1200" height="148" fill="url(#edgrid)"/>
+<rect width="1200" height="148" fill="url(#edscan)"/>
+<rect width="1200" height="148" fill="url(#edglow)"/>
+<rect x="0" y="0" width="6" height="148" fill="#5fd7ff"/>
+<text x="1136" y="116" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="108" font-weight="700" fill="none" stroke="#5fd7ff" stroke-width="1.4" opacity="0.36">02</text>
+<text x="64" y="46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" letter-spacing="4" font-weight="700" fill="#5fd7ff">02</text>
+<text x="102" y="46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" letter-spacing="4" font-weight="700" fill="#e2ddd2">/ HUBD</text>
+<text x="64" y="106" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="46" letter-spacing="1" font-weight="700" fill="#e2ddd2">Where it comes from</text>
+<path d="M64 128 H1136" stroke="#38434f" stroke-width="1"/>
+<rect x="64" y="125" width="148" height="5" fill="#5fd7ff"/>
+<rect x="220" y="125" width="10" height="5" fill="#5fd7ff" opacity="0.55"/>
+<rect x="238" y="125" width="10" height="5" fill="#5fd7ff" opacity="0.25"/>
+<text x="1136" y="143" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="2" text-anchor="end" fill="#8b98a6">SEC-02 // RIG-LINK</text>
+</g>
+<rect x="0.5" y="0.5" width="1199" height="147" rx="6" fill="none" stroke="#38434f" stroke-width="1"/>
+</svg>
